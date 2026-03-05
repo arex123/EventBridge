@@ -1,0 +1,16 @@
+{
+  "name": "eventflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event-driven microservices platform with API Gateway, Kafka, PostgreSQL, Redis, and gRPC.",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "echo 'Run services individually or with docker compose'",
+    "check": "node --check services/shared/*.js && node --check services/api-gateway/*.js && node --check services/producer-service/*.js && node --check services/consumer-service/*.js && node --check services/analytics-service/*.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
