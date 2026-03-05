@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package analytics;
+
+service AnalyticsService {
+  rpc GetEventSummary (SummaryRequest) returns (SummaryResponse);
+}
+
+message SummaryRequest {}
+
+message EventTypeCount {
+  string eventType = 1;
+  int32 count = 2;
+}
+
+message SummaryResponse {
+  int32 totalEvents = 1;
+  repeated EventTypeCount eventBreakdown = 2;
+}
